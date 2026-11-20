@@ -22,8 +22,6 @@
 
 enum keycode_id {
   SFT_TAB = S(KC_TAB),
-
-  UP_DIR  = VOW_SAFE_RANGE,
 };
 
 
@@ -178,7 +176,7 @@ get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
 
   case FR_QUOT : return FR_R;
   case FR_COMM : return FR_7;
-  case FR_DOT  : return IS_LAYER_NUM ? FR_6 : UP_DIR;
+  case FR_DOT  : return FR_6;
   case FR_RPRN : return FR_SCLN;
 
   case FR_0    : return FR_X;
@@ -213,16 +211,6 @@ process_record_keymap(uint16_t keycode, keyrecord_t *record) {
   static bool mute_combo_overriden = false;
 
   switch (keycode) {
-  case UP_DIR :
-    if (record->event.pressed) {
-      if (get_repeat_key_count() == -1) {
-        SEND_STRING("./");
-      } else if (get_repeat_key_count() < 0) {
-        SEND_STRING("../");
-      }
-    }
-    break;
-
   case KC_MPLY :
     if (record->event.pressed) {
       if (IS_LAYER_ON(LYR_FUN)) {
